@@ -1,5 +1,7 @@
 # Installation via HACS
 
+> Diyanet Prayer Times is an unofficial, community-made integration. It is not affiliated with Diyanet İşleri Başkanlığı.
+
 This guide installs **Diyanet Prayer Times** through [HACS](https://hacs.xyz) (Home Assistant Community Store), so you can install and update it from the Home Assistant UI without copying files.
 
 ## Requirements
@@ -49,7 +51,7 @@ When a new version is released, HACS shows it as an update in *Settings → Upda
 | Not found under *Add integration* | Restart Home Assistant after downloading, then reload the browser (Ctrl+F5 / Cmd+Shift+R). |
 | New version installed but nothing changed | Restart Home Assistant and reload the browser. Check *HACS → Diyanet Prayer Times* shows the new version as installed. |
 | Logo not shown | Update Home Assistant to a recent version (verified on 2026.9); reload the browser with Ctrl+F5 / Cmd+Shift+R. |
-| "Could not reach the Diyanet prayer times service" | Temporary problem with the data source; try again later. Existing installations keep working from their 32-day cache. |
+| "Could not reach the prayer times data source" | Temporary problem with the data source; try again later. Existing installations keep working from their 32-day cache. |
 
 ## Removing
 
