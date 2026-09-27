@@ -82,10 +82,66 @@ actions:
       message: "Akşam in 10 minutes"
 ```
 
-## 🌙 Ramadan: sahur alarm and iftar
+## 🌙 Ramadan: sahur alarm and iftar, only during Ramadan
 
-- **Sahur:** a notification or light 45 minutes before Imsak (`sensor.istanbul_imsak` with `offset: "-00:45:00"`).
-- **Iftar:** at Akşam (`sensor.istanbul_maghrib`) turn on the dining room lights and send "Iftar time!" to everyone's phone.
+`binary_sensor.istanbul_ramadan` is on during Ramadan (per Diyanet's Hijri calendar), so these automations only run in Ramadan:
+
+```yaml
+triggers:
+  - trigger: time
+    at:
+      entity_id: sensor.istanbul_imsak
+      offset: "-00:45:00"
+conditions:
+  - condition: state
+    entity_id: binary_sensor.istanbul_ramadan
+    state: "on"
+actions:
+  - action: notify.mobile_app_phone
+    data:
+      message: >-
+        Sahur! Day {{ state_attr('binary_sensor.istanbul_ramadan', 'day') }} of Ramadan,
+        Imsak at {{ states('sensor.istanbul_imsak_time') }}
+```
+
+- **Iftar:** same idea at Akşam (`sensor.istanbul_maghrib`): turn on the dining room lights and send "Iftar time!".
+
+## ⏳ Countdown to Ramadan
+
+`sensor.istanbul_days_until_ramadan` shows the number of days until Ramadan (0 during Ramadan). Put it on the dashboard, or get a reminder a week before:
+
+```yaml
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.istanbul_days_until_ramadan
+    below: 8
+actions:
+  - action: notify.mobile_app_phone
+    data:
+      message: "Ramadan starts in {{ states('sensor.istanbul_days_until_ramadan') }} days"
+```
+
+More than a month ahead the start date is an estimate (±1 day); about a month before, it switches to Diyanet's exact date.
+
+## 🕌 Kandil nights and Eid
+
+`sensor.istanbul_religious_day` shows today's religious day (e.g. *Kadir Gecesi*, *Berat Kandili*, *Ramazan Bayramı 1. gün*) and the next one in its attributes. Examples:
+
+- Notify the family on the morning of a Kandil or Bayram.
+- Turn on decorative lights on Eid:
+
+```yaml
+triggers:
+  - trigger: state
+    entity_id: sensor.istanbul_religious_day
+conditions:
+  - condition: template
+    value_template: "{{ state_attr('sensor.istanbul_religious_day', 'key') in ['eid_al_fitr', 'eid_al_adha'] }}"
+actions:
+  - action: light.turn_on
+    target:
+      entity_id: light.garden
+```
 
 ## 💡 Lights at prayer times
 
